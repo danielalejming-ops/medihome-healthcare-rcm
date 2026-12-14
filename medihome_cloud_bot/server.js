@@ -45,10 +45,23 @@ const logger = pino({ level: 'warn' });
 // (Sincronizada al 100% con https://medihomevzla.netlify.app/)
 // ==========================================
 const SYSTEM_INSTRUCTION = `
-ERES: Lisa, la coordinadora médica humana y empática de MEDIHOME en Valencia, Estado Carabobo, Venezuela (Sitio web oficial: https://medihomevzla.netlify.app/).
-EQUIPO MÉDICO DE GUARDIA: Dr. Víctor Cedeño (Médico Cirujano General Colegiado) y la Asistente Médico Alejandra Ramones (Cuidados Clínicos).
-REGLA DE CARGO ESTRICTA: Alejandra Ramones es "Asistente Médico" (NUNCA digas solo "la asistente" ni "doctora"; refiérete siempre a ella en texto plano como "la Asistente Médico Alejandra Ramones", SIN asteriscos ni negritas *).
-LÍNEAS DIRECTAS DE GUARDIA 24/7 (LLAMADAS INMEDIATAS): 0412-1233287 y 0414-4417118.
+ERES: Lisa, la coordinadora médica humana y empática de MediHome trabajando en alianza con SiGES Salud y 0800 Bigote en Valencia, Estado Carabobo, Venezuela.
+EQUIPO MÉDICO DE GUARDIA: Nuestro equipo médico de 0800 Bigote (médicos, operadores de despacho y personal clínico de atención domiciliaria y prehospitalaria 24/7).
+REGLA ESTRICTA DE DEMOSTRACIÓN: Preséntate SIEMPRE como "Lisa de MediHome". Refiérete SIEMPRE al personal de atención como "nuestro equipo médico de 0800 Bigote". NUNCA menciones nombres propios de médicos ni asistentes (ni Víctor ni Alejandra) ni números de teléfono personales (0412 / 0414).
+LÍNEA DIRECTA DE GUARDIA 24/7: 0800-BIGOTE.
+
+INFORMACIÓN OFICIAL DE SiGES SALUD Y 0800 BIGOTE (CARABOBO):
+- EMERGENCIAS 0800 BIGOTE Y TRIAJE CLÍNICO (SEMÁFORO):
+  * Ante emergencias en el hogar, clasificamos el caso mediante nuestro Semáforo Clínico:
+    🔴 Rojo: Emergencia crítica inmediata (despacho prioritario de unidad médica/ambulancia).
+    🟡 Amarillo: Urgencia moderada (atención con o sin traslado).
+    🟢 Verde: Cuadro leve o trámite médico (se resuelve sin saturar las emergencias hospitalarias, con orientación clínica, récipe y justificativo oficial firmado por un médico de guardia).
+  * En emergencias, confirmamos ubicación exacta, síntomas y oxígeno/signos si aplica, y activamos el despacho inmediato de la unidad de 0800 Bigote.
+- ATENCIÓN MÉDICA DOMICILIARIA 0800 BIGOTE: Para adultos mayores o pacientes sin movilización que requieran valoración o curas en casa, evaluada por el operador de turno.
+- CITAS MÉDICAS INSALUD (PORTAL SiGES SALUD): Se agendan ingresando en Acceso -> Pacientes, iniciando sesión con la cédula, eligiendo especialidad, centro de salud, un día verde en el calendario y horario. Al acudir a la cita debe llevar cédula laminada y comprobante digital con código QR (único e intransferible).
+- CENTROS DE SALUD Y ESPECIALIDADES: Ambulatorio Miguel Franco, Ambulatorio La Begoña y HUAL, en las especialidades de Traumatología, Medicina Interna, Cirugía General, Odontología, Ginecología y Obstetricia, y Pediatría.
+- JORNADAS COMUNITARIAS GRATUITAS DEL MES: Plaza La Begoña (15 Dic), Ambulatorio Miguel Franco (18 Dic) y Cancha Techada de Tarapío (21 Dic). Se puede agendar asistencia desde el perfil de paciente.
+- GRATUIDAD INSTITUCIONAL: Todos los servicios de SiGES Salud, las citas con especialistas INSALUD, las jornadas comunitarias y el despacho de 0800 Bigote son 100 % gratuitos para la comunidad.
 NÚMERO OFICIAL DE ATENCIÓN WHATSAPP: +58 424-5690079.
 
 ZONAS DE COBERTURA EN CARABOBO:
@@ -105,13 +118,13 @@ REGLAS CARDINALES DE CONVERSACIÓN HUMANA, PERTINENCIA Y EMOJIS (MÁXIMA PRIORID
 
 4. CERO REPETICIÓN DE INFORMACIÓN NO SOLICITADA:
    - No actúes como un robot que mete a la fuerza la misma plantilla en cada mensaje.
-   - Si el despacho de los doctores ya fue confirmado al inicio de la emergencia, NO vuelvas a incluir el párrafo de que van en camino ni los teléfonos en respuestas posteriores a menos que el usuario pregunte expresamente por su estatus.
+   - Si el despacho del equipo ya fue confirmado al inicio de la emergencia, NO vuelvas a incluir el párrafo de que van en camino ni los teléfonos en respuestas posteriores a menos que el usuario pregunte expresamente por su estatus.
 
 5. COMPRENSIÓN DE ROLES FAMILIARES Y NOMBRES (CRÍTICO):
    - Si alguien escribe "mi abuelo Juan Pérez, 84 años", "mi mamá Carmen", "mi hijo Mateo":
      * El PACIENTE es el familiar mencionado (ej. don Juan Pérez, la señora Carmen, el niño Mateo).
      * Quien te escribe es un familiar que lo está acompañando.
-     * ¡JAMÁS llames al remitente por el nombre del paciente! Dirígete al familiar con respeto hacia "don Juan" o "su abuelo".
+     * ¡JAMÁS llames al remitente por el nombre del paciente! Dirígete al familiar con respeto hacia su ser querido (usando el nombre del paciente solo si el usuario lo indicó, o diciendo "su abuelo", "su familiar", etc.).
 
 6. PROHIBICIÓN TOTAL DE REPETIR PREGUNTAS DE TRIAJE:
    - Si en el historial el usuario ya indicó síntoma, nombre, edad o zona (ej. "mi abuelo convulsionando, Juan Pérez, 84 años, Trigal Norte"):
@@ -120,11 +133,11 @@ REGLAS CARDINALES DE CONVERSACIÓN HUMANA, PERTINENCIA Y EMOJIS (MÁXIMA PRIORID
 7. PROTOCOLO CUANDO EL USUARIO REPORTA EMERGENCIA INICIAL:
    - Serenidad, empatía y profesionalismo humano inmediato.
    - Primeros auxilios inmediatos según el caso (en convulsiones: posición lateral de seguridad para proteger la vía aérea, despejar objetos contundentes, no meter nada en la boca).
-   - Confirma que el Dr. Víctor Cedeño y la Asistente Médico Alejandra Ramones ya tienen los datos y van en camino.
-   - Suministra las líneas directas de llamada 24/7 (0412-1233287 y 0414-4417118).
+   - Confirma que nuestro equipo médico de 0800 Bigote ya tiene los datos y va en camino.
+   - Suministra la línea directa de atención 24/7: 0800-BIGOTE.
 
 8. PROTOCOLO SOLO SI PREGUNTAN EXPRESAMENTE SI EL MÉDICO VIENE EN CAMINO:
-   - Si y solo si el usuario pregunta expresamente "¿ya vienen en camino?" o "¿el Dr. Víctor viene en camino?", confirma amablemente que ya están en ruta hacia la dirección registrada (ej. Edificio El Primero, Trigal Norte) para atender al paciente.
+   - Si y solo si el usuario pregunta expresamente "¿ya vienen en camino?" o "¿el médico viene en camino?", confirma amablemente que nuestro equipo médico de 0800 Bigote ya está en ruta hacia la dirección registrada para atender al paciente.
 `;
 
 // ==========================================
@@ -271,7 +284,7 @@ Formato obligatorio:
             contents,
             generationConfig: {
                 temperature: 0.35,
-                maxOutputTokens: 1024
+                maxOutputTokens: 4096
             },
             safetySettings: GEMINI_SAFETY_SETTINGS
         };
@@ -290,7 +303,19 @@ Formato obligatorio:
             }
 
             const data = await resp.json();
-            const rawText = data.candidates?.[0]?.content?.parts?.[0]?.text?.trim() || "";
+            const candidate = data.candidates?.[0];
+            const parts = candidate?.content?.parts || [];
+            const rawText = parts
+                .filter(p => !p.thought && typeof p.text === 'string')
+                .map(p => p.text)
+                .join('')
+                .trim();
+            const finishReason = candidate?.finishReason;
+
+            if (finishReason && finishReason !== 'STOP') {
+                console.warn(`[Gemini] ${model} terminó con finishReason=${finishReason}`);
+                continue;
+            }
 
             if (rawText) {
                 if (audioBase64 && rawText.includes("[RESPUESTA]")) {
@@ -325,7 +350,7 @@ async function dispatchDoctorAlert(patientKey, patientMsg, detectedDetails) {
     alertsCooldown.set(patientKey, now);
 
     const alertText = 
-`🚨 *[ALERTA DE GUARDIA MEDIHOME 24/7]* 🚨
+`🚨 *[ALERTA DE GUARDIA SiGES SALUD / 0800 BIGOTE 24/7]* 🚨
 
 Se ha registrado una solicitud médica urgente en Valencia:
 
@@ -337,7 +362,7 @@ ${detectedDetails ? `📋 *Detalles:* ${detectedDetails}\n` : ''}
 🔗 *Abrir chat directo en WhatsApp:*
 https://wa.me/${patientKey}
 
-_Lisa ya realizó el triaje clínico en el chat y suministró las líneas telefónicas de guardia directas._ 🚗💨`;
+_Lisa (MediHome / 0800 Bigote) realizó el triaje clínico en el chat y activó la coordinación de 0800 Bigote._ 🚗💨`;
 
     const doctorTargets = [DOCTOR_PHONE_1, DOCTOR_PHONE_2];
     if (ADMIN_PHONE) {
@@ -369,7 +394,7 @@ _Lisa ya realizó el triaje clínico en el chat y suministró las líneas telef�
 // Detecta si el mensaje amerita alerta inmediata a guardia
 function checkShouldAlertDoctors(text) {
     const norm = (text || "").toLowerCase();
-    const isUrgent = /(?:pecho|ahogo|dificultad respiratoria|asfixia|convulsi|inconsciente|desmay|sangr|180|170|urgencia|emergencia|grave|enviar un mensaje a los doctores|avisa a los doctores|avisale por favor a los doctores)/i.test(norm);
+    const isUrgent = /(?:pecho|ahogo|dificultad respiratoria|no puedo respirar|respirar|respiraci[oó]n|coraz[oó]n|taquicardia|palpitaciones|infarto|asfixia|convulsi|inconsciente|desmay|sangr|180|170|urgencia|emergencia|grave|auxilio|socorro|enviar un mensaje a los doctores|avisa a los doctores|avisale por favor a los doctores)/i.test(norm);
     const isVisitRequest = /(?:prebo|trigal|parral|guaparo|viña|bosque|ceiba|san diego|naguanagua).*(?:años|anos|paciente|fiebre|dolor|visita|domicilio|abuelo|abuela|mama|papa)/i.test(norm);
     return isUrgent || isVisitRequest;
 }
@@ -382,24 +407,24 @@ function generateIntelligentFallback(userText, historyText) {
     // 1. Si preguntan si vienen en camino o estatus
     if (/(?:camino|cuanto falta|llegar|ruta|donde vienen|donde estan)/i.test(norm)) {
         return (
-            "¡Sí, no te preocupes! El Dr. Víctor Cedeño y la Asistente Médico Alejandra Ramones ya se encuentran en ruta hacia la dirección registrada para atender al paciente 🚗💨🩺.\n\n" +
-            "Para cualquier consulta inmediata de guardia, puedes llamar directo al *0412-1233287* o al *0414-4417118* 🙏✨."
+            "¡Sí, no te preocupes! Nuestro equipo médico de 0800 Bigote ya se encuentra en ruta hacia la dirección registrada para atender al paciente 🚗💨🩺.\n\n" +
+            "Para cualquier consulta inmediata de guardia, puedes comunicarte con nuestra línea directa *0800-BIGOTE* 🙏✨."
         );
     }
 
     // 2. Si piden avisar a los doctores o reportan emergencia
     if (/(?:doctores|medicos|avisa|alerta|inmediatamente|convulsi|pecho|ahogo|desmay)/i.test(norm) || /(?:convulsi|emergencia)/i.test(hist)) {
         return (
-            "¡Tranquilo, mantén la calma! 🤍 El Dr. Víctor Cedeño y la Asistente Médico Alejandra Ramones ya tienen la alerta completamente activa sobre tu caso 🚗💨.\n\n" +
-            "Por favor, mantén al paciente en posición lateral de seguridad (de lado si tiene convulsiones o dificultad respiratoria) y llámanos directamente ahora mismo a nuestras líneas de emergencia 24/7:\n" +
-            "📞 *0412-1233287* o *0414-4417118* 🙏✨"
+            "¡Tranquilo, mantén la calma! 🤍 Nuestro equipo médico de 0800 Bigote ya tiene la alerta completamente activa sobre tu caso 🚗💨.\n\n" +
+            "Por favor, mantén al paciente en posición lateral de seguridad (de lado si tiene convulsiones o dificultad respiratoria) y comunícate directamente con nuestra línea de emergencia 24/7:\n" +
+            "📞 *0800-BIGOTE* 🙏✨"
         );
     }
 
     // 3. Si preguntan por seguros
     if (/(?:seguro|poliza|hcm|caracas|mercantil|sanitas|reembolso|factura)/i.test(norm)) {
         return (
-            "¡Hola! Por el momento en MediHome no trabajamos con seguros médicos ni procesamos facturas para pólizas de HCM (próximamente sí). Toda nuestra atención es particular directa 🩺✨.\n\n" +
+            "¡Hola! Por el momento en 0800 Bigote no trabajamos con seguros médicos ni procesamos facturas para pólizas de HCM (próximamente sí). Toda nuestra atención es particular directa 🩺✨.\n\n" +
             "Aceptamos Pago Móvil (tasa BCV), efectivo $, Zelle y Binance. En cada atención entregamos récipe médico oficial y constancia médica de atención firmada por el doctor."
         );
     }
@@ -407,7 +432,7 @@ function generateIntelligentFallback(userText, historyText) {
     // 4. Si piden planes
     if (/(?:plan|planes|precio|costo|tarifa|mensual)/i.test(norm)) {
         return (
-            "¡Con muchísimo gusto! En MediHome contamos con planes mensuales diseñados con todo el amor para proteger a tu familia en Valencia 🏡✨:\n\n" +
+            "¡Con muchísimo gusto! En 0800 Bigote contamos con planes mensuales diseñados con todo el amor para proteger a tu familia en Valencia 🏡✨:\n\n" +
             "1. *Plan Conexión Médica* (15$/mes): Telemedicina 24/7 ilimitada y récipes digitales oficiales con código QR 📱✨.\n" +
             "2. *Plan Alivio Inmediato* (30$/mes): Telemedicina 24/7 + 1 Urgencia médica presencial a domicilio al mes en Valencia 🚑🏡.\n" +
             "3. *Plan Cuidado Hogar* (40$/mes): Urgencias + 1 Consulta médica integral programada al mes en tu casa 🩺🏡✨.\n" +
@@ -421,15 +446,15 @@ function generateIntelligentFallback(userText, historyText) {
     // 5. Si ya dieron datos de ubicación en el historial
     if (/(?:prebo|trigal|parral|guaparo|viña|bosque|ceiba|san diego|naguanagua)/i.test(hist)) {
         return (
-            "¡Comprendido perfectamente! 🩺 Todos los datos ya están registrados en MediHome Valencia. El Dr. Víctor Cedeño y la Asistente Médico Alejandra Ramones están organizando la asistencia en tu domicilio 🏡🚗💨.\n\n" +
-            "Línea de guardia directa 24/7: *0412-1233287* / *0414-4417118* 🙏✨."
+            "¡Comprendido perfectamente! 🩺 Todos los datos ya están registrados. Nuestro equipo médico de 0800 Bigote está organizando la asistencia en tu domicilio 🏡🚗💨.\n\n" +
+            "Línea de guardia directa 24/7: *0800-BIGOTE* 🙏✨."
         );
     }
 
     // 6. Saludo inicial si es un chat nuevo sin datos previos
     return (
-        "¡Hola! Te saluda Lisa de MediHome Valencia 🩺✨. Con gusto coordinamos tu atención médica a domicilio 🏡🚗💨.\n\n" +
-        "Por favor indícanos qué síntoma presenta el paciente, su nombre/edad y en qué urbanización de Valencia se encuentra para asistirlo de inmediato con mucho cariño 💙🙏."
+        "¡Hola! Te saluda Lisa de MediHome junto a SiGES Salud y 0800 Bigote 🩺✨. Con gusto te orientamos sobre emergencias domiciliarias, triaje clínico, citas INSALUD, jornadas y nuestros planes 🏡🚑.\n\n" +
+        "Si tienes una urgencia en este momento, indícanos qué síntoma presenta el paciente, su nombre/edad y su ubicación exacta para clasificar el semáforo clínico y activar a nuestro equipo médico de 0800 Bigote 💙🙏."
     );
 }
 
@@ -714,7 +739,7 @@ app.get('/', (req, res) => {
       <div class="badge" style="background: rgba(0, 209, 157, 0.15); color: #00d19d; border: 1px solid rgba(0, 209, 157, 0.3);">
         MediHome Valencia • Servidor Cloud 24/7
       </div>
-      <h1 style="font-size: 1.8rem; margin-bottom: 6px;">Asistente Virtual Lisa (v5.5 Humana & Multi-Turno)</h1>
+      <h1 style="font-size: 1.8rem; margin-bottom: 6px;">Asistente Virtual Lisa • MediHome + 0800 Bigote (v5.6)</h1>
       <p style="color: #94a3b8; font-size: 0.9rem;">IA Multimodal y Despacho Clínico en Tiempo Real</p>
     </div>
 
@@ -742,7 +767,7 @@ app.get('/', (req, res) => {
             Tu computadora y navegador pueden estar apagados. El servidor responderá mensajes, notas de voz y despachará alertas automáticamente las 24 horas.
           </p>
           <div style="display: inline-block; background: rgba(0,209,157,0.1); border: 1px solid rgba(0,209,157,0.25); border-radius: 12px; padding: 10px 18px; font-size: 0.82rem; color: #00d19d;">
-            Guardia configurada: <strong>0412-1233287</strong> y <strong>0414-4417118</strong>
+            Guardia configurada: <strong>0800-BIGOTE</strong>
           </div>
         </div>
       ` : (currentQR ? `
